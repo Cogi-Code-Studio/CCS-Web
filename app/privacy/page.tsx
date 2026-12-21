@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: getAbsoluteUrl(defaultShareImagePath),
-        width: 1254,
-        height: 1254,
+        width: 210,
+        height: 190,
         alt: defaultShareImageAlt,
       },
     ],

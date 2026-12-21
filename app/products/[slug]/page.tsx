@@ -3,10 +3,9 @@ import type { Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  PixelBadge,
   PixelButton,
   ProductIcon,
-  ProductMockup,
+  ProductGallery,
   SectionHeading,
   SiteFooter,
   SiteHeader,
@@ -120,7 +119,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
     (entry) => entry.slug !== product.slug,
   );
   const structuredData = getProductStructuredData(product);
-  const usesIconShowcase = Boolean(product.iconSrc);
 
   return (
     <>
@@ -132,30 +130,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
         languageLabel={copy.header.languageLabel}
         locale={locale}
       />
-      <main className="relative z-10 mx-auto flex w-full max-w-[86rem] flex-1 flex-col gap-20 px-4 pb-20 pt-8 sm:px-6 lg:px-10">
-        <section className="grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)] lg:items-center">
-          <div className="space-y-8">
-            <div className="flex flex-wrap gap-2">
-              <PixelBadge tone="warm">{product.platform}</PixelBadge>
-              <PixelBadge>{product.status}</PixelBadge>
-              <PixelBadge>{product.stage}</PixelBadge>
-            </div>
-            <div className="space-y-5">
-              <div className="space-y-3">
-                <p className="text-xl font-black text-accent-primary sm:text-2xl">
-                  {product.name}
-                </p>
-                <p className="text-xs font-bold uppercase tracking-[0.1em] text-text-secondary">
-                  {product.category}
-                </p>
-              </div>
-              <h1 className="max-w-5xl text-[clamp(3.5rem,8vw,8rem)] font-black leading-[0.88] text-text-primary">
-                {product.heroTitle}
-              </h1>
-              <p className="max-w-2xl text-lg leading-8 text-text-secondary">
-                {product.overview}
-              </p>
-            </div>
+      <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-14 px-5 py-12 sm:px-10">
+        <section className="product-detail">
+          <div className="space-y-5">
+            <ProductIcon product={product} />
+            <h1 className="rounded-title text-4xl sm:text-5xl">
+              {product.name}
+            </h1>
+            <p className="text-lg leading-8 text-text-secondary">{product.overview}</p>
+            <p className="text-sm text-text-muted">{product.platform} · {product.stage}</p>
             <div className="flex flex-wrap gap-3">
               {product.heroActions?.length ? (
                 product.heroActions.map((action) => (
@@ -178,103 +161,35 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </>
               )}
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {product.statusNotes.map((note) => (
-                <div key={note} className="pixel-card p-4">
-                  <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                    {copy.detail.statusCardLabel}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-text-secondary">
-                    {note}
-                  </p>
-                </div>
-              ))}
-            </div>
           </div>
-
-          <div className="flex items-center justify-center rounded-[2.25rem] border border-border-muted bg-[radial-gradient(circle_at_top,rgba(244,165,28,0.2),transparent_36%),rgba(247,244,239,0.04)] p-8 shadow-[0_2rem_5rem_rgba(0,0,0,0.28)]">
-            {usesIconShowcase ? (
-              <ProductIcon priority product={product} size="showcase" />
-            ) : (
-              <ProductMockup locale={locale} slug={product.slug} />
-            )}
-          </div>
+          <ProductGallery locale={locale} />
         </section>
 
-        <section className="grid gap-8 lg:grid-cols-[minmax(260px,0.85fr)_minmax(0,1.15fr)]">
-          <div className="space-y-6">
-            <SectionHeading
-              eyebrow={copy.detail.overviewEyebrow}
-              title={product.name}
-              description={product.cardDescription}
-              titleClassName="text-3xl sm:text-4xl"
-            />
-            <div className="pixel-card space-y-4 p-6">
-              <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                {copy.detail.quickFacts}
+        <section className="grid gap-10 border-t border-border-muted pt-12 sm:grid-cols-2">
+          {product.features.map((feature) => (
+            <article key={feature.title}>
+              <h2 className="text-xl font-semibold tracking-tight">
+                {feature.title}
+              </h2>
+              <p className="mt-4 text-base leading-8 text-text-secondary">
+                {feature.description}
               </p>
-              <div className="grid gap-3">
-                <div className="pixel-window bg-surface-subtle p-4">
-                  <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                    {copy.detail.platform}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-text-secondary">
-                    {product.platform}
-                  </p>
-                </div>
-                <div className="pixel-window bg-surface-subtle p-4">
-                  <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                    {copy.detail.status}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-text-secondary">
-                    {product.status}
-                  </p>
-                </div>
-                <div className="pixel-window bg-surface-subtle p-4">
-                  <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                    {copy.detail.pricing}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-text-secondary">
-                    {product.pricingNote ?? copy.detail.pricingDescription}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {product.features.map((feature) => (
-              <article key={feature.title} className="pixel-card p-6">
-                <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                  {copy.detail.feature}
-                </p>
-                <h2 className="mt-4 text-2xl font-black leading-tight text-text-primary">
-                  {feature.title}
-                </h2>
-                <p className="mt-4 text-base leading-8 text-text-secondary">
-                  {feature.description}
-                </p>
-              </article>
-            ))}
-          </div>
+            </article>
+          ))}
         </section>
 
-        <section className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.85fr)]">
-          <div className="pixel-card p-6 lg:p-8">
+        <section className="grid gap-12 border-t border-border-muted pt-12 lg:grid-cols-2">
+          <div>
             <SectionHeading
               eyebrow={copy.detail.statusSection.eyebrow}
               title={copy.detail.statusSection.title}
               description={copy.detail.statusSection.description}
             />
-            <div className="mt-6 grid gap-4 sm:grid-cols-3">
-              {product.statusNotes.map((note) => (
-                <div key={note} className="pixel-window bg-surface-subtle p-4">
-                  <p className="text-sm leading-7 text-text-secondary">{note}</p>
-                </div>
-              ))}
-            </div>
+            <ul className="mt-5 list-disc space-y-2 pl-5 text-text-secondary">
+              {product.statusNotes.map((note) => <li key={note}>{note}</li>)}
+            </ul>
           </div>
-          <div className="pixel-card p-6 lg:p-8">
+          <div>
             <SectionHeading
               eyebrow={copy.detail.contactSection.eyebrow}
               title={product.contactSectionTitle ?? copy.detail.contactSection.title}

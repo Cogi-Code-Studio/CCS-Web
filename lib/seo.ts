@@ -15,7 +15,7 @@ export const siteKeywords = [
 export const brandLogoPath = "/brand/cogi-logo.png";
 export const defaultShareImagePath = brandLogoPath;
 export const defaultShareImageAlt =
-  "Cogi Code Studio corgi logo on an orange background.";
+  "Cogi Code Studio corgi logo.";
 
 export function getSiteUrl() {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL;

@@ -1,9 +1,6 @@
+import Image from "next/image";
 import {
-  HeroVisual,
-  PixelBadge,
-  PixelButton,
   ProductCard,
-  SectionHeading,
   SiteFooter,
   SiteHeader,
 } from "@/components/site-shell";
@@ -73,84 +70,49 @@ export default async function Home() {
         languageLabel={copy.header.languageLabel}
         locale={locale}
       />
-      <main className="relative z-10 mx-auto flex w-full max-w-[86rem] flex-1 flex-col gap-24 px-4 pb-20 sm:px-6 lg:px-10">
-        <section className="grid gap-10 pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(24rem,0.95fr)] lg:items-center">
-          <div className="space-y-9">
-            <div className="flex flex-wrap gap-2">
-              <PixelBadge tone="warm">{copy.hero.badges[0]}</PixelBadge>
-              <PixelBadge>{copy.hero.badges[1]}</PixelBadge>
-              <PixelBadge>{copy.hero.badges[2]}</PixelBadge>
-            </div>
-            <div className="space-y-6">
-              <p className="text-xs font-black uppercase tracking-[0.12em] text-accent-primary">
-                {copy.hero.eyebrow}
-              </p>
-              <h1 className="max-w-5xl text-[clamp(4.25rem,12vw,10rem)] font-black leading-[0.82] text-text-primary">
-                Cogi Code Studio
-                <span className="mt-5 block max-w-4xl text-[clamp(2.25rem,5.4vw,5.8rem)] leading-[0.9] text-accent-primary">
-                  {copy.hero.accent}
-                </span>
-              </h1>
-              <p className="max-w-2xl text-lg leading-8 text-text-secondary sm:text-xl sm:leading-9">
-                {copy.hero.description}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <PixelButton href="#products">{copy.buttons.seeProducts}</PixelButton>
-              <PixelButton href="#contact" tone="ghost">
-                {copy.buttons.contact}
-              </PixelButton>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {copy.highlights.map((highlight) => (
-                <div key={highlight.title} className="pixel-card p-5">
-                  <p className="text-[0.65rem] font-black uppercase tracking-[0.1em] text-accent-primary">
-                    {highlight.title}
-                  </p>
-                  <p className="mt-3 text-sm leading-7 text-text-secondary">
-                    {highlight.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-          <HeroVisual locale={locale} products={products} />
-        </section>
-
-        <section id="products" className="space-y-8 scroll-mt-10">
-          <SectionHeading
-            eyebrow={copy.products.eyebrow}
-            title={copy.products.title}
-            description={copy.products.description}
-          />
-          <div className="product-rail -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
-            {products.map((product) => (
-              <ProductCard
-                key={product.slug}
-                product={product}
-                viewDetailLabel={copy.buttons.viewDetail}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section id="contact" className="scroll-mt-10 space-y-5">
-          <SectionHeading
-            eyebrow={copy.contact.eyebrow}
-            title={copy.contact.title}
-            description={copy.contact.description}
-          />
-          <div className="flex flex-wrap gap-3">
-            <PixelButton href={`mailto:${studioEmail}`}>
-              {copy.buttons.sayHello}
-            </PixelButton>
-            <span className="pixel-button pixel-button--ghost">
-              {copy.buttons.comingSoon}
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-10">
+        <section className="studio-intro">
+          <h1 className="studio-title">
+            {copy.hero.title}{" "}
+            <span>
+              {copy.hero.accent}
+              <svg aria-hidden="true" viewBox="0 0 440 25" preserveAspectRatio="none">
+                <path d="M3 19Q157 -9 433 9Q444 11 433 14Q193 8 10 25Q0 25 3 19Z" />
+              </svg>
             </span>
-          </div>
-          <p className="max-w-2xl text-sm leading-7 text-text-secondary">
-            {copy.contact.statusDescription}
+          </h1>
+          <p className="mt-8 text-base leading-relaxed text-text-secondary sm:text-lg">
+            {copy.hero.description}
           </p>
+          <div aria-hidden="true" className="mascot">
+            <Image
+              src="/brand/cogi-peeking.webp"
+              width={1402}
+              height={1122}
+              alt=""
+              unoptimized
+              preload
+            />
+            <svg viewBox="0 0 62 64" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round">
+              <path d="M6 27 15 5M25 39 49 21M34 57 57 55" />
+            </svg>
+          </div>
+        </section>
+        <section id="products" className="scroll-mt-8" aria-label={copy.header.nav.products}>
+          {products.map((product) => (
+            <ProductCard
+              key={product.slug}
+              product={product}
+              previewLabel={copy.preview.screens[0]}
+              viewDetailLabel={copy.buttons.viewDetail}
+            />
+          ))}
+        </section>
+        <section id="contact" className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-muted py-12 sm:py-16">
+          <h2 className="text-lg font-semibold">{copy.buttons.contact}</h2>
+          <a className="underline-offset-4 hover:underline" href={`mailto:${studioEmail}`}>
+            {studioEmail}
+          </a>
         </section>
       </main>
       <SiteFooter

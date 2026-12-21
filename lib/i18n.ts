@@ -17,12 +17,13 @@ export const siteCopy = {
       languageLabel: "Language",
     },
     hero: {
-      badges: ["Indie utility", "macOS workflow", "Open source"],
-      eyebrow: "Cogi Code Studio",
-      title: "Small tools for everyday tasks.",
-      accent: "Make every day a little easier.",
-      description:
-        "We make apps that solve small, everyday frustrations, with simple features and thoughtful details that make them a pleasure to use.",
+      title: "Small tools,",
+      accent: "happier days.",
+      description: "We make Mac apps for the little things you do every day.",
+    },
+    preview: {
+      title: "App preview",
+      screens: ["Dashboard", "Capture settings", "Macro builder"],
     },
     buttons: {
       seeProducts: "See products",
@@ -187,12 +188,13 @@ export const siteCopy = {
       languageLabel: "언어",
     },
     hero: {
-      badges: ["인디 앱", "macOS 도구", "오픈소스"],
-      eyebrow: "Cogi Code Studio",
-      title: "일상의 불편을 줄이는 작은 소프트웨어.",
-      accent: "매일 조금 더 편하게.",
-      description:
-        "일상에서 자주 마주치는 작은 불편을 해결하는 앱을 만듭니다. 필요한 기능은 간결하게, 쓰는 경험은 즐겁게 다듬습니다.",
+      title: "작은 도구로",
+      accent: "더 편한 하루.",
+      description: "매일 반복하는 일을 더 쉽게 만드는 Mac 앱을 개발합니다.",
+    },
+    preview: {
+      title: "앱 미리보기",
+      screens: ["대시보드", "캡처 설정", "매크로 설정"],
     },
     buttons: {
       seeProducts: "제품 보기",

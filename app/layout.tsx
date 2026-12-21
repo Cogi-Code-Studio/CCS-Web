@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono } from "next/font/google";
+import { Nunito } from "next/font/google";
 import { getCurrentLocale } from "@/lib/i18n.server";
 import {
   getAbsoluteUrl,
@@ -12,10 +12,10 @@ import {
 } from "@/lib/seo";
 import "./globals.css";
 
-const monoFont = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+const titleFont = Nunito({
+  variable: "--font-rounded",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["800", "900"],
 });
 
 const siteUrl = getSiteUrl();
@@ -57,8 +57,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: getAbsoluteUrl(defaultShareImagePath),
-        width: 1254,
-        height: 1254,
+        width: 210,
+        height: 190,
         alt: defaultShareImageAlt,
       },
     ],
@@ -82,7 +82,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale}
-      className={`${monoFont.variable} h-full`}
+      className={`${titleFont.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
         {children}
